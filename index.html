@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TribuHub</title>
+<meta name="description" content="TribuHub: proyectos, prospección, alianzas y más.">
+<meta name="theme-color" content="#F7817C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/favicon.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<style>
+:root{--pr:#F7817C;--pd:#c2413a;--tx:#2b2b2b;--mu:#6b6b6b;--sf:#fff;--bd:#ebe8e8}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--tx);background:linear-gradient(160deg,#F7817C,#e8615c);display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:0 0 auto;height:40px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;-webkit-app-region:drag;app-region:drag}
+.bar img{width:22px;height:22px;border-radius:6px}.bar b{font-size:14px;font-weight:800;letter-spacing:.01em}
+.sp{flex:1}
+.bar button,.bar select{-webkit-app-region:no-drag;app-region:no-drag;height:28px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:0 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bar select option{color:var(--tx)}
+.bar button:hover{background:rgba(255,255,255,.28)}
+#instalar{display:none;background:#fff;color:var(--pd);border-color:#fff}
+main{flex:1;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1}iframe:not([src]){display:none}
+.cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:2}
+.card{background:var(--sf);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:26px;max-width:460px;width:100%;line-height:1.5}
+.card h1{font-size:20px;margin:0 0 6px}.card p{margin:0 0 14px;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;border:0;border-radius:10px;background:var(--pr);color:#fff;font:inherit;font-weight:800;padding:0 16px;cursor:pointer;text-decoration:none;margin:4px 6px 0 0}
+.btn.sec{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.ctas{display:flex;flex-direction:column;gap:8px}.ctas .btn{margin:0;width:100%}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.4);border-top-color:#fff;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.aviso{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--sf);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px 16px;font-size:13px;line-height:1.45;display:none;z-index:3}
+.aviso b{display:block;font-size:14px;margin-bottom:2px}.aviso .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mu)}
+.aviso .btn{height:32px;font-size:12.5px;padding:0 12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="iconos/icono-192.png" alt=""><b>TribuHub</b><span class="sp"></span>
+  <select id="cuenta" aria-label="Cuenta" title="Con qué cuenta entrar a TribuHub"></select>
+  <button id="instalar" type="button" title="Instalar como aplicación en este computador">Instalar app</button>
+  <button id="recargar" type="button" title="Volver a cargar">↻</button>
+</header>
+<main>
+  <!-- 1) Primera vez: elegir la cuenta -->
+  <div class="cap" id="bienvenida" hidden><div class="card">
+    <h1>Hola 👋</h1><p>¿Con qué cuenta de la empresa entras a TribuHub? La app la recordará para la próxima vez.</p>
+    <div class="ctas" id="dominios"></div>
+  </div></div>
+  <!-- 2) Cargando -->
+  <div class="cap" id="cargando" hidden><div class="spin" aria-label="Cargando"></div></div>
+  <!-- 3) Falta configurar el ID (solo lo ve quien publica la app) -->
+  <div class="cap" id="sinConfig" hidden><div class="card"><h1>Falta un dato</h1><p>Pega el ID de la implementación «App» en <b>config.js</b> (ver la guía) y vuelve a publicar.</p></div></div>
+  <!-- 4) Sin internet -->
+  <div class="cap" id="offline" hidden><div class="card"><h1>Sin conexión</h1><p>TribuHub necesita internet. La app se recargará sola cuando vuelva la conexión.</p></div></div>
+  <iframe id="app" title="TribuHub" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="aviso" id="ayuda" role="status">
+    <button class="x" id="ayudaX" type="button" aria-label="Cerrar">×</button>
+    <b>¿No carga TribuHub?</b>
+    Lo más común es no haber iniciado sesión en Google en este navegador con tu cuenta <span id="ayudaDom"></span>, o tener abierta otra cuenta.
+    <div style="margin-top:8px"><a class="btn" id="login" target="_blank" rel="noopener">Iniciar sesión en Google</a><button class="btn sec" id="reintentar" type="button">Reintentar</button><a class="btn sec" id="fuera" target="_blank" rel="noopener">Abrir en una pestaña</a></div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+var C=window.TRIBUHUB_APP||{},$=function(i){return document.getElementById(i)},K='tribuhub-app-cuenta',listo=false,tAyuda=null;
+var doms=(C.DOMINIOS||[]).filter(Boolean),id=String(C.ID_IMPLEMENTACION||'').trim();
+function guardado(){try{return localStorage.getItem(K)||''}catch(e){return ''}}
+function guardar(d){try{localStorage.setItem(K,d)}catch(e){}}
+function ver(x){['bienvenida','cargando','sinConfig','offline'].forEach(function(k){$(k).hidden=k!==x})}
+// URL de la implementación con la cuenta del dominio elegido (así Google no confunde cuentas si tienes varias abiertas)
+function urlDe(dom,extra){var b=/^(gmail|googlemail)\.com$/.test(dom)?'https://script.google.com/macros/s/':'https://script.google.com/a/macros/'+dom+'/s/';
+  return b+id+'/exec'+(extra?'?'+extra.replace(/^&/,''):'')+(location.hash||'')}
+function abrir(dom,url){if(!navigator.onLine){ver('offline');return}listo=false;ver('cargando');$('ayuda').style.display='none';
+  $('ayudaDom').textContent='@'+dom;$('login').href='https://accounts.google.com/AccountChooser?hd='+encodeURIComponent(dom)+'&continue='+encodeURIComponent('https://mail.google.com/');
+  $('fuera').href=urlDe(dom);$('cuenta').value=dom;
+  cargar(url||urlDe(dom,'&app=1'));
+  clearTimeout(tAyuda);tAyuda=setTimeout(function(){if(!listo){ver(null);$('ayuda').style.display='block'}},C.ESPERA_MS||15000)}
+// Siempre un marco nuevo: así «Reintentar» recarga de verdad aunque la dirección sea la misma
+function cargar(u){var f=$('app'),n=f.cloneNode(false);n.onload=function(){ver(null)};n.src=u;f.parentNode.replaceChild(n,f)}
+// La página de correos avisa cuando cargó bien, o pide cambiar de cuenta sin salir de la app
+window.addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}
+  if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h)||!e.data||!e.data.tribuhub)return;
+  if(e.data.tribuhub==='listo'){listo=true;clearTimeout(tAyuda);ver(null);$('ayuda').style.display='none'}
+  else if(e.data.tribuhub==='cuenta'&&/^https:\/\/script\.google\.com\//.test(e.data.url||'')){var m=String(e.data.url).match(/\/a\/macros\/([^/]+)\//),d=m?m[1]:'gmail.com';
+    if(doms.indexOf(d)<0&&d!=='gmail.com')return;guardar(d);abrir(d,e.data.url+(e.data.url.indexOf('?')>-1?'&':'?')+'app=1')}});
+// Selector de cuenta
+$('cuenta').innerHTML=doms.map(function(d){return '<option value="'+d+'">@'+d+'</option>'}).join('');
+$('cuenta').onchange=function(){guardar(this.value);abrir(this.value)};
+$('dominios').innerHTML=doms.map(function(d){return '<button class="btn" type="button" data-d="'+d+'">Entrar con mi cuenta @'+d+'</button>'}).join('');
+$('dominios').onclick=function(e){var b=e.target.closest('[data-d]');if(b){guardar(b.dataset.d);$('cuenta').hidden=false;abrir(b.dataset.d)}};
+$('recargar').onclick=function(){var d=guardado();if(d)abrir(d);else location.reload()};
+$('reintentar').onclick=$('recargar').onclick;$('ayudaX').onclick=function(){$('ayuda').style.display='none'};
+window.addEventListener('online',function(){var d=guardado();if(d)abrir(d)});
+window.addEventListener('offline',function(){ver('offline')});
+// Botón «Instalar app» (Chrome y Edge)
+var pedido=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;$('instalar').style.display='inline-flex'});
+$('instalar').onclick=function(){if(!pedido)return;pedido.prompt();pedido.userChoice.then(function(){pedido=null;$('instalar').style.display='none'})};
+window.addEventListener('appinstalled',function(){$('instalar').style.display='none'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+// Arranque
+if(!id||/PEGA/.test(id)){ver('sinConfig');$('cuenta').hidden=true;return}
+var d=guardado();if(doms.length===1&&!d){d=doms[0];guardar(d)}
+if(d&&(doms.indexOf(d)>-1||d==='gmail.com'))abrir(d);else{$('cuenta').hidden=true;ver('bienvenida')}
+})();
+</script>
+</body>
+</html>
