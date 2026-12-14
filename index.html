@@ -5,30 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TribuHub</title>
 <meta name="description" content="TribuHub: proyectos, prospección, alianzas y más.">
-<meta name="theme-color" content="#F7817C">
+<meta name="theme-color" content="#f8f7f7">
+<script>/* Antes de pintar: el color y tema que TribuHub informó la última vez (así no parpadea) */
+(function(){var t=null;try{t=JSON.parse(localStorage.getItem('tribuhub-app-tema')||'null')}catch(e){}
+var dk=t?t.oscuro:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),R=document.documentElement;
+R.setAttribute('data-theme',dk?'dark':'light');if(t&&t.bar){R.style.setProperty('--barbg',t.bar);R.style.setProperty('--bartx',t.bartx);R.style.setProperty('--bg',t.bg);R.style.setProperty('--tx',t.tx);R.classList.toggle('conColor',!!t.color)}
+document.querySelector('meta[name=theme-color]').content=(t&&t.bar)||(dk?'#161616':'#f8f7f7')})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="iconos/favicon.png">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <style>
-:root{--pr:#F7817C;--pd:#c2413a;--tx:#2b2b2b;--mu:#6b6b6b;--sf:#fff;--bd:#ebe8e8}
+:root{--pr:#F7817C;--pd:#c2413a;--bg:#f8f7f7;--tx:#3a3a3a;--mu:#646464;--sf:#fff;--bd:#e6e3e3;--barbg:var(--bg);--bartx:var(--tx)}
+html[data-theme=dark]{--bg:#161616;--tx:#f7f7f7;--mu:#cfcfcf;--sf:#212121;--bd:#3a3a3a}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--tx);background:linear-gradient(160deg,#F7817C,#e8615c);display:flex;flex-direction:column;overflow:hidden}
-.bar{flex:0 0 auto;height:40px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;-webkit-app-region:drag;app-region:drag}
-.bar img{width:22px;height:22px;border-radius:6px}.bar b{font-size:14px;font-weight:800;letter-spacing:.01em}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--tx);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:0 0 auto;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--barbg);color:var(--bartx);border-bottom:1px solid color-mix(in srgb,var(--bartx) 10%,transparent);transition:background .25s,color .25s;-webkit-app-region:drag;app-region:drag}
+.bar img{width:24px;height:24px}.bar .mono{display:none;width:24px;height:24px;background:var(--bartx);-webkit-mask:url(iconos/logo.svg) center/contain no-repeat;mask:url(iconos/logo.svg) center/contain no-repeat}
+html.conColor .bar img{display:none}html.conColor .bar .mono{display:block}.bar b{font-size:13.5px;font-weight:800;letter-spacing:.01em}
 .sp{flex:1}
-.bar button,.bar select{-webkit-app-region:no-drag;app-region:no-drag;height:28px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:0 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.bar select option{color:var(--tx)}
-.bar button:hover{background:rgba(255,255,255,.28)}
-#instalar{display:none;background:#fff;color:var(--pd);border-color:#fff}
+.bar button,.bar select{-webkit-app-region:no-drag;app-region:no-drag;height:26px;border:1px solid color-mix(in srgb,var(--bartx) 22%,transparent);background:color-mix(in srgb,var(--bartx) 7%,transparent);color:var(--bartx);border-radius:8px;padding:0 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bar select option{color:var(--tx);background:var(--sf)}
+.bar button:hover{background:color-mix(in srgb,var(--bartx) 15%,transparent)}
+#instalar{display:none;background:var(--bartx);color:var(--barbg);border-color:var(--bartx)}
 main{flex:1;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1}iframe:not([src]){display:none}
 .cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:2}
 .card{background:var(--sf);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:26px;max-width:460px;width:100%;line-height:1.5}
 .card h1{font-size:20px;margin:0 0 6px}.card p{margin:0 0 14px;color:var(--mu)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;border:0;border-radius:10px;background:var(--pr);color:#fff;font:inherit;font-weight:800;padding:0 16px;cursor:pointer;text-decoration:none;margin:4px 6px 0 0}
-.btn.sec{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
 .ctas{display:flex;flex-direction:column;gap:8px}.ctas .btn{margin:0;width:100%}
-.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.4);border-top-color:#fff;animation:g 1s linear infinite}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid color-mix(in srgb,var(--pr) 25%,transparent);border-top-color:var(--pr);animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
 .aviso{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--sf);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px 16px;font-size:13px;line-height:1.45;display:none;z-index:3}
 .aviso b{display:block;font-size:14px;margin-bottom:2px}.aviso .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mu)}
@@ -38,7 +45,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:tran
 </head>
 <body>
 <header class="bar">
-  <img src="iconos/icono-192.png" alt=""><b>TribuHub</b><span class="sp"></span>
+  <img src="iconos/logo.svg" alt=""><span class="mono" aria-hidden="true"></span><b>TribuHub</b><span class="sp"></span>
   <select id="cuenta" aria-label="Cuenta" title="Con qué cuenta entrar a TribuHub"></select>
   <button id="instalar" type="button" title="Instalar como aplicación en este computador">Instalar app</button>
   <button id="recargar" type="button" title="Volver a cargar">↻</button>
@@ -85,8 +92,18 @@ function cargar(u){var f=$('app'),n=f.cloneNode(false);n.onload=function(){ver(n
 window.addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}
   if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h)||!e.data||!e.data.tribuhub)return;
   if(e.data.tribuhub==='listo'){listo=true;clearTimeout(tAyuda);ver(null);$('ayuda').style.display='none'}
+  else if(e.data.tribuhub==='tema')pintar(e.data);
   else if(e.data.tribuhub==='cuenta'&&/^https:\/\/script\.google\.com\//.test(e.data.url||'')){var m=String(e.data.url).match(/\/a\/macros\/([^/]+)\//),d=m?m[1]:'gmail.com';
     if(doms.indexOf(d)<0&&d!=='gmail.com')return;guardar(d);abrir(d,e.data.url+(e.data.url.indexOf('?')>-1?'&':'?')+'app=1')}});
+// Barra con tu color de TribuHub; si no tienes uno propio, con el fondo del tema (claro u oscuro)
+function hex6(c){c=String(c||'').trim();var m=c.match(/^#?([0-9a-f]{6})$/i);if(m)return '#'+m[1].toLowerCase();m=c.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i);if(m)return '#'+m[1]+m[1]+m[2]+m[2]+m[3]+m[3];
+  m=c.match(/^rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/i);return m?'#'+[m[1],m[2],m[3]].map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).join(''):''}
+function lum(h){return [1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)}
+function con(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function pintar(t){var R=document.documentElement,dk=!!t.oscuro,bg=hex6(t.bg)||(dk?'#161616':'#f8f7f7'),tx=hex6(t.tx)||(dk?'#f7f7f7':'#3a3a3a'),pr=hex6(t.color)&&hex6(t.pr)||hex6(t.color),
+    bar=pr||bg,bartx=pr?(con(pr,'#ffffff')>=con(pr,'#2b2b2b')?'#ffffff':'#2b2b2b'):tx,g={oscuro:dk,bar:bar,bartx:bartx,bg:bg,tx:tx};
+  R.setAttribute('data-theme',dk?'dark':'light');R.style.setProperty('--barbg',bar);R.style.setProperty('--bartx',bartx);R.style.setProperty('--bg',bg);R.style.setProperty('--tx',tx);R.classList.toggle('conColor',!!pr);g.color=!!pr;
+  document.querySelector('meta[name=theme-color]').content=bar;try{localStorage.setItem('tribuhub-app-tema',JSON.stringify(g))}catch(e){}}
 // Selector de cuenta
 $('cuenta').innerHTML=doms.map(function(d){return '<option value="'+d+'">@'+d+'</option>'}).join('');
 $('cuenta').onchange=function(){guardar(this.value);abrir(this.value)};
